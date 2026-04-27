@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather App</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    text-align: center;
+    padding: 50px;
+    color: white;
+}
+
+.container {
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    margin: auto;
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    margin: 10px 0;
+}
+
+button {
+    padding: 10px;
+    background: #ff9800;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+#result img {
+    width: 80px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🌤 Weather App</h1>
+
+<div class="container">
+
+<input type="text" id="city" placeholder="Enter city">
+<button onclick="getWeather()">Search</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+async function getWeather() {
+    let city = document.getElementById("city").value;
+
+    if (!city) {
+        alert("Enter city name!");
+        return;
+    }
+
+    // 🔑 PASTE YOUR API KEY HERE 👇
+    let apiKey = "c43da171b30249329c5161541262704";
+
+    let url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}`;
+
+    try {
+        let res = await fetch(url);
+        let data = await res.json();
+
+        if (data.error) {
+            document.getElementById("result").innerHTML = "City not found!";
+            return;
+        }
+
+        document.getElementById("result").innerHTML =
+            `<h3>${data.location.name}</h3>
+             <p>🌡 Temp: ${data.current.temp_c}°C</p>
+             <p>${data.current.condition.text}</p>
+             <img src="https:${data.current.condition.icon}">`;
+
+    } catch {
+        document.getElementById("result").innerHTML = "Error fetching data!";
+    }
+}
+
+</script>
+
+</body>
+</html>
